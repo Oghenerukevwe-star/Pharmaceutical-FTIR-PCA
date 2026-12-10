@@ -34,13 +34,13 @@ The project was designed around the following objectives:
 5. Examine principal component loadings to identify wavenumber regions contributing to spectral variation.
 6. Investigate the potential relationship between observed spectral patterns and the chemical characteristics of the compounds.
 
-3. Dataset Description
+## 3. Dataset Description
 
 The dataset contains FTIR spectral measurements for three pharmaceutical compounds.
 
 Dataset source: Zenodo – Pharmaceutical FTIR Dataset
 
-DOI: 10.5281/zenodo.20517832
+**DOI**: [10.5281/zenodo.20517832](https://doi.org/10.5281/zenodo.20517832)
 
 Dataset characteristics
 
