@@ -122,9 +122,9 @@ The first two principal components captured a substantial proportion of the vari
 
 | Principal Component |	Explained Variance |
 |---|---|
-PC1	72.76%
-PC2	10.45%
-Combined	Approximately 83.2%
+| PC1 |	72.76% |
+| PC2 |	10.45% |
+| Combined | Approximately 83.2% |
 
 PC1 accounted for the largest proportion of the total variance, while PC2 captured an additional orthogonal direction of variation.
 
