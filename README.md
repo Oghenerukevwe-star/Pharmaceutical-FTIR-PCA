@@ -7,7 +7,7 @@ Exploring Chemical Spectral Patterns Through Unsupervised Machine Learning
 
 ⸻
 
-1. Project Overview
+## 1. Project Overview
 
 Fourier Transform Infrared (FTIR) spectroscopy is an analytical technique used to investigate the vibrational characteristics of molecules and obtain information about their chemical structures.
 
@@ -23,7 +23,7 @@ The objective is to investigate whether multivariate analysis can reveal meaning
 
 Rather than treating PCA as a black-box classification method, this project also examines the contribution of individual wavenumbers to the principal components and considers the chemical significance of the observed patterns.
 
-2. Research Objectives
+## 2. Research Objectives
 
 The project was designed around the following objectives:
 
@@ -58,11 +58,11 @@ Each pharmaceutical compound is represented by 50 spectral measurements, giving 
 
 The original dataset contains wavenumbers as rows and individual pharmaceutical spectra as columns. The data were reorganised so that each spectrum became an observation and each wavenumber became a feature for PCA.
 
-4. Computational Methodology
+## 4. Computational Methodology
 
 The analysis was performed using Python, with emphasis on data preparation, dimensionality reduction, and visual interpretation.
 
-4.1 Data Loading and Inspection
+### 4.1 Data Loading and Inspection
 
 The dataset was imported using Pandas.
 
@@ -74,7 +74,7 @@ Initial inspection was conducted to understand:
 * Descriptive statistics.
 * Spectral sample distribution.
 
-4.2 Data Preparation
+### 4.2 Data Preparation
 
 The wavenumber column was separated from the spectral measurements.
 
@@ -87,7 +87,7 @@ The compound names were extracted from the column labels. Replicate suffixes wer
 
 The resulting data matrix contained 150 observations and 7,468 spectral features.
 
-4.3 Principal Component Analysis
+### 4.3 Principal Component Analysis
 
 PCA was performed using the PCA implementation from Scikit-learn.
 
@@ -104,9 +104,9 @@ The analysis examined:
 
 Preprocessing note: The initial PCA analysis was performed without an additional standardisation step. This is relevant when interpreting the results because PCA can be influenced by differences in feature variances. The implications of alternative preprocessing approaches remain an area for further investigation.
 
-5. Results and Preliminary Findings
+## 5. Results and Preliminary Findings
 
-5.1 Explained Variance
+### 5.1 Explained Variance
 
 The first two principal components captured a substantial proportion of the variation in the original spectral dataset.
 
@@ -119,7 +119,7 @@ The first principal component accounts for the largest proportion of the variati
 
 Together, the two components provide a useful two-dimensional representation of the original high-dimensional dataset.
 
-5.2 PCA Score Plot
+### 5.2 PCA Score Plot
 
 The PCA score plot was used to investigate the distribution of the three pharmaceutical compounds in the reduced-dimensional space.
 
@@ -134,7 +134,7 @@ These observations suggest that the pharmaceutical compounds exhibit differences
 
 PCA is an unsupervised exploratory method; therefore, the observed distributions should not be interpreted as proof of successful pharmaceutical identification or classification.
 
-5.3 Principal Component Loadings
+### 5.3 Principal Component Loadings
 
 Principal component loadings were examined to investigate which spectral variables contributed to the variation represented by PC2.
 
@@ -163,7 +163,7 @@ Scikit-learn	Principal Component Analysis
 Jupyter Notebook	Interactive computational analysis
 Git and GitHub	Version control and project documentation
 
-7. Repository Structure
+## 7. Repository Structure
 
 Pharmaceutical_FTIR_PCA/
 │
@@ -180,7 +180,7 @@ Pharmaceutical_FTIR_PCA/
 │
 └── requirements.txt
 
-8. Scientific Considerations and Limitations
+## 8. Scientific Considerations and Limitations
 
 This project is an exploratory computational analysis, and its findings should be interpreted within the limitations of the methodology.
 
@@ -193,7 +193,7 @@ This project is an exploratory computational analysis, and its findings should b
 
 These limitations are important because the purpose of the project is to investigate spectral variation, not to claim a validated method for identifying or authenticating pharmaceutical products.
 
-9. Future Work
+## 9. Future Work
 
 Further development of this project will focus on improving the analytical depth and evaluating the robustness of the observed patterns.
 
@@ -209,13 +209,13 @@ Planned extensions include:
 
 An important direction is to investigate how computational methods can complement conventional analytical techniques in pharmaceutical analysis.
 
-10. Reproducibility
+## 10. Reproducibility
 
 To reproduce the analysis:
 
 Step 1: Clone the repository
 
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone <https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git>
 
 Step 2: Navigate into the project directory
 
