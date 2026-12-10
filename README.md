@@ -170,7 +170,7 @@ Pharmaceutical_FTIR_PCA/
 │   └── pharmaceutical_ftir_pca.ipynb
 │
 ├── results/
-│   ├── ![PCA_Score_Plot](results/PCA_Score_Plot.png)
+│   ├── PCA_Score_Plot.png
 │   ├── PC2_Loading_Plot.png
 │   └── Average_FTIR_Spectra.png
 │
@@ -179,6 +179,17 @@ Pharmaceutical_FTIR_PCA/
 └── requirements.txt
 
 ```
+### PCA Score Plot
+
+![PCA Score Plot](results/PCA_Score_Plot.png)
+
+### PC2 Loading Plot
+
+![PC2 Loading Plot](results/PC2_Loading_Plot.png)
+
+### Average FTIR Spectra
+
+![Average FTIR Spectra](results/Average_FTIR_Spectra.png)
 
 ## 8. Scientific Considerations and Limitations
 
