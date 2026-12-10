@@ -1,9 +1,5 @@
-# Pharmaceutical-FTIR-PCA
-Exploratory analysis of pharmaceutical FTIR spectra using Principal Component Analysis (PCA) with Python.
-
-Pharmaceutical FTIR Spectral Analysis Using Principal Component Analysis (PCA)
-
-Exploring Chemical Spectral Patterns Through Unsupervised Machine Learning
+# Pharmaceutical FTIR Spectral Analysis Using Principal Component Analysis (PCA)
+## Exploring Chemical Spectral Patterns Through Unsupervised Machine Learning
 
 ⸻
 
