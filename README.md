@@ -83,37 +83,52 @@ The compound names were extracted from the column labels. Replicate suffixes wer
 
 The resulting data matrix contained 150 observations and 7,468 spectral features.
 
+**Data Preprocessing**
+
+The FTIR dataset was inspected and prepared before applying Principal Component Analysis (PCA).
+
+* The wavenumber column was separated from the spectral intensity measurements.
+* The spectral data were transposed so that each spectrum represented an individual observation and each wavenumber represented a feature.
+* Compound labels were extracted from the dataset and replicate identifiers were removed to retain the three main pharmaceutical classes: Aspirin, Ibuprofen, and Acetaminophen.
+* Missing-value checks were performed to assess data completeness.
+* The spectral features were centred automatically by Scikit-learn’s PCA implementation. However, additional feature-wise standardisation to unit variance was not applied in this initial analysis.
+
+This preprocessing approach allowed the principal components to capture patterns of variation across the FTIR spectral measurements while retaining the original relative scale of the spectral variables.
+
+
 ### 4.3 Principal Component Analysis
 
-PCA was performed using the PCA implementation from Scikit-learn.
+Principal Component Analysis (PCA) was performed using the PCA module from the Scikit-learn library.
 
-The method transforms the original spectral variables into a smaller set of uncorrelated principal components that capture directions of variation in the dataset.
+PCA is an unsupervised dimensionality reduction technique that transforms the original spectral variables into a smaller set of orthogonal (uncorrelated) principal components. These components are arranged according to the amount of variance they explain in the dataset.
 
-Two principal components were retained for visual exploration.
+The PCA model was applied to the prepared FTIR spectral data, and the first two principal components (PC1 and PC2) were retained for visual exploration.
 
-The analysis examined:
+The analysis focused on:
 
-* Explained variance ratios.
-* PCA score distributions.
-* Principal component loadings.
-* Wavenumber regions associated with spectral variation.
+* Explained variance: determining the proportion of total spectral variance captured by each principal component.
+* PCA score distributions: examining how the pharmaceutical samples were distributed in the reduced-dimensional space.
+* Principal component loadings: identifying the contributions of individual wavenumbers to the principal components.
+* Spectral regions: investigating wavenumber regions associated with the observed patterns of variation.
 
-Preprocessing note: The initial PCA analysis was performed without an additional standardisation step. This is relevant when interpreting the results because PCA can be influenced by differences in feature variances. The implications of alternative preprocessing approaches remain an area for further investigation.
+The first two principal components explained approximately 83.2% of the total variance, providing a two-dimensional representation of the dataset while retaining a substantial proportion of its spectral information.
+
 
 ## 5. Results and Preliminary Findings
 
 ### 5.1 Explained Variance
 
-The first two principal components captured a substantial proportion of the variation in the original spectral dataset.
+The first two principal components captured a substantial proportion of the variation in the original FTIR spectral dataset.
 
-Principal Component	Explained Variance
+| Principal Component |	Explained Variance |
+|---|---|
 PC1	72.76%
 PC2	10.45%
-Combined	Approximately 83.20%
+Combined	Approximately 83.2%
 
-The first principal component accounts for the largest proportion of the variation, while the second captures an additional, independent direction of variation.
+PC1 accounted for the largest proportion of the total variance, while PC2 captured an additional orthogonal direction of variation.
 
-Together, the two components provide a useful two-dimensional representation of the original high-dimensional dataset.
+Together, the first two components explained approximately 83.2% of the total variance, providing a two-dimensional representation of the original high-dimensional dataset while retaining a substantial amount of its spectral information.
 
 ### 5.2 PCA Score Plot
 
@@ -124,40 +139,39 @@ The preliminary visualisation revealed:
 * Aspirin samples showed a tendency towards positive PC2 values.
 * Ibuprofen samples were more concentrated towards negative PC2 values.
 * Acetaminophen samples occupied a comparatively central region.
-* Some overlap was observed between the distributions.
+* Some overlap was observed between the sample distributions.
 
-These observations suggest that the pharmaceutical compounds exhibit differences in their spectral response patterns. However, the overlap indicates that the first two principal components do not provide complete separation of all samples.
+These observations suggest differences in the spectral variation patterns of the three pharmaceutical compounds. However, the overlap indicates that the first two principal components do not provide complete separation of all samples.
 
-PCA is an unsupervised exploratory method; therefore, the observed distributions should not be interpreted as proof of successful pharmaceutical identification or classification.
+Since PCA is an unsupervised exploratory technique, these distributions should not be interpreted as proof of successful pharmaceutical identification or classification.
 
 ### 5.3 Principal Component Loadings
 
-Principal component loadings were examined to investigate which spectral variables contributed to the variation represented by PC2.
+The principal component loadings were examined to investigate the contributions of individual wavenumbers to the variation represented by PC2.
 
 The preliminary loading analysis identified notable contributions around:
 
 * 400–404 cm⁻¹
 * 1,707–1,712 cm⁻¹
 
-The region around 1,710 cm⁻¹ is particularly interesting because it falls within the carbonyl stretching region commonly investigated in infrared spectroscopy.
+The region around 1,710 cm⁻¹ falls within the carbonyl stretching region commonly investigated in infrared spectroscopy, making it a potentially relevant region for further examination.
 
-The contribution around 400 cm⁻¹ also warrants further examination, although it occurs close to the lower boundary of the available spectral range.
+The contribution around 400 cm⁻¹ also warrants investigation, although it occurs close to the lower boundary of the available spectral range.
 
-These observations are preliminary. A more detailed chemical interpretation would require examination of the original spectra, relevant reference information, and additional validation.
+These observations represent preliminary interpretations of the loading profile rather than definitive functional-group assignments. Further chemical interpretation would require examination of the original FTIR spectra, comparison with relevant reference information, and additional validation.
 
-6. Tools and Technologies
+## 6. Tools and Technologies
 
-The project uses the following computational tools:
-
-Tool	Application
-Python	Main programming language
-Pandas	Data manipulation and preparation
-NumPy	Numerical operations
-Matplotlib	Spectral and PCA visualisations
-Seaborn	Statistical visualisation
-Scikit-learn	Principal Component Analysis
-Jupyter Notebook	Interactive computational analysis
-Git and GitHub	Version control and project documentation
+| Tool | Application |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data manipulation and preparation |
+| NumPy | Numerical operations |
+| Matplotlib | Scientific visualisation |
+| Seaborn | Statistical visualisation |
+| Scikit-learn | Principal Component Analysis |
+| Jupyter Notebook | Interactive computational analysis |
+| Git and GitHub | Version control and documentation 
 
 ## 7. Repository Structure
 ```
@@ -226,11 +240,11 @@ To reproduce the analysis:
 
 Step 1: Clone the repository
 
-git clone <https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git>
+git clone https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git
 
 Step 2: Navigate into the project directory
 
-cd Pharmaceutical_FTIR_PCA
+cd Pharmaceutical-FTIR-PCA
 
 Step 3: Install the required libraries
 
