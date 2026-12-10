@@ -170,11 +170,14 @@ Pharmaceutical_FTIR_PCA/
 │   └── pharmaceutical_ftir_pca.ipynb
 │
 ├── results/
-│   └── (Generated plots and analysis outputs)
+│   ├── PCA_Score_Plot.png
+│   ├── PC2_Loading_Plot.png
+│   └── Average_FTIR_Spectra.png
 │
 ├── README.md
 │
 └── requirements.txt
+
 ```
 
 ## 8. Scientific Considerations and Limitations
