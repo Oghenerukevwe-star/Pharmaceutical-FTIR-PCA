@@ -164,7 +164,7 @@ Jupyter Notebook	Interactive computational analysis
 Git and GitHub	Version control and project documentation
 
 ## 7. Repository Structure
-
+```
 Pharmaceutical_FTIR_PCA/
 │
 ├── data/
@@ -179,6 +179,7 @@ Pharmaceutical_FTIR_PCA/
 ├── README.md
 │
 └── requirements.txt
+```
 
 ## 8. Scientific Considerations and Limitations
 
