@@ -164,14 +164,14 @@ These observations represent preliminary interpretations of the loading profile 
 
 | Tool | Application |
 |---|---|
-| Python | Main programming language |
-| Pandas | Data manipulation and preparation |
-| NumPy | Numerical operations |
-| Matplotlib | Scientific visualisation |
-| Seaborn | Statistical visualisation |
-| Scikit-learn | Principal Component Analysis |
-| Jupyter Notebook | Interactive computational analysis |
-| Git and GitHub | Version control and documentation 
+| Python | Primary programming language for computational analysis |
+| Pandas | Loading, inspecting, and preparing FTIR spectra data |
+| NumPy | Numerical operations and array manipulation |
+| Matplotlib | Generating PCA score plots, loading plots, and spectral visualizations |
+| Seaborn | Statistical visualisation and graphical presentation |
+| Scikit-learn | Implementing Principal Component Analysis and calculating explained variance |
+| Jupyter Notebook | Interactive development, analysis and documentation of computational workflows |
+| Git and GitHub | Version control, project documentation, and code sharing | 
 
 ## 7. Repository Structure
 ```
@@ -189,58 +189,63 @@ Pharmaceutical_FTIR_PCA/
 │   └── Average_FTIR_Spectra.png
 │
 ├── README.md
-│
-└── requirements.txt
 
 ```
-### PCA Score Plot
+
+## 8. Visual Results
+
+The following figures present the main visual outputs generated during the FTIR spectral analysis and PCA.
+
+### 8.1 PCA Score Plot
 
 ![PCA Score Plot](results/PCA_Score_Plot.png)
 
-### PC2 Loading Plot
+### 8.2  PC2 Loading Plot
 
 ![PC2 Loading Plot](results/PC2_Loading_Plot.png)
 
-### Average FTIR Spectra
+### 8.3 Average FTIR Spectra
 
 ![Average FTIR Spectra](results/Average_FTIR_Spectra.png)
 
-## 8. Scientific Considerations and Limitations
+## 9. Scientific Considerations and Limitations
 
-This project is an exploratory computational analysis, and its findings should be interpreted within the limitations of the methodology.
+This project represents an exploratory computational analysis of pharmaceutical FTIR spectra. Therefore, the findings should be interpreted within the scope and limitations of the methodology employed.
 
-* PCA identifies directions of maximum variance; it does not independently identify pharmaceutical compounds.
-* The first two principal components do not capture all the information contained in the original spectral dataset.
-* Some overlap between pharmaceutical samples remains in the PCA score plot.
-* The initial analysis did not include an additional standardisation step.
-* The chemical interpretation of loading peaks requires further investigation and validation.
-* No supervised classification, external validation, or pharmaceutical quality-control validation has been performed.
+The following limitations are acknowledged:
 
-These limitations are important because the purpose of the project is to investigate spectral variation, not to claim a validated method for identifying or authenticating pharmaceutical products.
+* Unsupervised analysis: PCA identifies directions of maximum variance in the dataset but does not independently identify or authenticate pharmaceutical compounds.
+* Dimensionality reduction: The first two principal components explain approximately 83.2% of the total variance, meaning that some spectral information is not represented in the two-dimensional projection.
+* Sample overlap: The PCA score plot shows some overlap between pharmaceutical samples, indicating that the first two components do not achieve complete visual separation.
+* Feature scaling: Additional feature-wise standardisation to unit variance was not performed. Consequently, the analysis retained the original relative scale of the spectral variables after PCA centring.
+* Chemical interpretation: The observed loading contributions require further investigation before specific chemical assignments can be established.
+* Validation: No supervised classification, external validation, or pharmaceutical quality-control validation was performed.
 
-## 9. Future Work
+These limitations are important because the objective of this project is to investigate patterns of spectral variation using PCA, rather than to claim a validated method for pharmaceutical identification, authentication, or quality control.
 
-Further development of this project will focus on improving the analytical depth and evaluating the robustness of the observed patterns.
+## 10. Future Work
+
+Further development of this project will focus on improving the analytical depth, investigating alternative data-processing approaches, and evaluating the robustness of the observed spectral patterns.
 
 Planned extensions include:
 
-1. Comparing PCA results before and after appropriate spectral preprocessing.
-2. Investigating the effects of mean-centering and scaling.
-3. Examining additional principal components.
-4. Performing more detailed interpretation of important spectral regions.
-5. Exploring hierarchical clustering and other unsupervised learning techniques.
-6. Evaluating supervised classification methods where appropriate.
-7. Assessing model performance using suitable validation procedures.
+1. Spectral preprocessing: Comparing PCA results obtained from the original spectra with results from appropriately preprocessed data.
+2. Feature scaling: Investigating the effects of different scaling approaches, including unit-variance scaling, on the PCA results.
+3. Additional principal components: Examining higher-order components to identify spectral variation not captured by the first two components.
+4. Chemical interpretation: Conducting more detailed investigations of influential wavenumber regions using relevant spectroscopic references.
+5. Unsupervised learning: Exploring hierarchical clustering and other chemometric techniques to investigate relationships among the pharmaceutical samples.
+6. Supervised classification: Evaluating suitable classification algorithms to determine whether the compounds can be distinguished more reliably.
+7. Model validation: Applying appropriate validation procedures and independent test data to assess the reliability and generalisability of any developed classification models.
 
-An important direction is to investigate how computational methods can complement conventional analytical techniques in pharmaceutical analysis.
+An important direction for future development is to investigate how computational chemistry, chemometrics, and machine learning can complement conventional analytical techniques in pharmaceutical analysis.
 
-## 10. Reproducibility
+## 11. Reproducibility
 
-To reproduce the analysis:
+The analysis can be reproduced using the project files available in this repository.
 
 Step 1: Clone the repository
 
-git clone https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git
+git clone [Oghenerukevwe-star](https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git)
 
 Step 2: Navigate into the project directory
 
@@ -248,24 +253,28 @@ cd Pharmaceutical-FTIR-PCA
 
 Step 3: Install the required libraries
 
-pip install -r requirements.txt
+Install the Python libraries used in the analysis:
 
-Step 4: Open Jupyter Notebook
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+
+Step 4: Launch Jupyter Notebook
 
 jupyter notebook
 
 Navigate to the notebooks directory and open pharmaceutical_ftir_pca.ipynb.
 
-Ensure that the dataset is available in the data directory before running the notebook.
+Ensure that the dataset is available in the data directory before running the notebook cells.
+When reproducing the analysis, open the notebook from the notebooks directory so the relative paths resolve correctly.
 
-## 11. Project Significance
+## 12. Project Significance
 
-This work aims to develop a stronger understanding of how computational chemistry and data analysis can support the interpretation of analytical measurements.
+This project demonstrates how computational methods can complement experimental analytical techniques in the investigation of pharmaceutical materials.
 
-Pharmaceutical analysis increasingly benefits from integrating experimental techniques with computational approaches. FTIR spectroscopy provides valuable molecular information, while PCA offers a way to explore complex spectral datasets and identify patterns that may not be immediately apparent through conventional visual inspection.
+FTIR spectroscopy provides information about molecular vibrations and chemical bonding, while Principal Component Analysis (PCA) offers a computational approach for exploring complex spectral datasets, reducing dimensionality, and identifying patterns of variation that may not be readily apparent through conventional visual inspection.
 
-This project represents an initial step towards combining analytical chemistry, chemometrics, and Python-based scientific computing.
+By integrating FTIR spectral analysis with Python-based scientific computing, this project provides practical experience in applying chemometric methods to chemical data.
 
+It also establishes a foundation for further work involving computational chemistry, machine learning, and data-driven approaches to pharmaceutical analysis. These approaches could contribute to the development of more efficient analytical workflows and support further investigations into pharmaceutical identification and quality assessment.
 ⸻
 
 Author
@@ -284,4 +293,6 @@ Research Interests:
 
 ⸻
 
-This project was developed as part of an ongoing effort to build practical skills in computational chemistry, scientific programming, and the analysis of chemical datasets.
+This project was developed as part of an ongoing effort to build practical skills in computational chemistry, scientific programming, and data-driven analysis of chemical datasets.
+
+**GitHub:** [https://github.com/Oghenerukevwe-star](https://github.com/Oghenerukevwe-star)
