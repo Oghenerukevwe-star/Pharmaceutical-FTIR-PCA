@@ -230,11 +230,11 @@ Navigate to the notebooks directory and open pharmaceutical_ftir_pca.ipynb.
 
 Ensure that the dataset is available in the data directory before running the notebook.
 
-11. Project Significance
+## 11. Project Significance
 
-The motivation behind this work is to develop a stronger understanding of how computational chemistry and data analysis can support the interpretation of analytical measurements.
+This work aims to develop a stronger understanding of how computational chemistry and data analysis can support the interpretation of analytical measurements.
 
-Pharmaceutical analysis increasingly benefits from the integration of experimental techniques with computational approaches. FTIR spectroscopy provides valuable molecular information, while PCA offers a way to explore complex spectral datasets and identify patterns that may not be immediately apparent through conventional visual inspection.
+Pharmaceutical analysis increasingly benefits from integrating experimental techniques with computational approaches. FTIR spectroscopy provides valuable molecular information, while PCA offers a way to explore complex spectral datasets and identify patterns that may not be immediately apparent through conventional visual inspection.
 
 This project represents an initial step towards combining analytical chemistry, chemometrics, and Python-based scientific computing.
 
