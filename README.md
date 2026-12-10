@@ -170,7 +170,7 @@ Pharmaceutical_FTIR_PCA/
 │   └── pharmaceutical_ftir_pca.ipynb
 │
 ├── results/
-│   ├── PCA_Score_Plot.png
+│   ├── ![PCA_Score_Plot](results/PCA_Score_Plot.png)
 │   ├── PC2_Loading_Plot.png
 │   └── Average_FTIR_Spectra.png
 │
