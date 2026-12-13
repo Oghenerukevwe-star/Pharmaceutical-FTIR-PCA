@@ -1,298 +1,165 @@
 # Pharmaceutical FTIR Spectral Analysis Using Principal Component Analysis (PCA)
-## Exploring Chemical Spectral Patterns Through Unsupervised Machine Learning
 
-⸻
+## Exploring spectral patterns in aspirin, ibuprofen and acetaminophen using Python
 
-## 1. Project Overview
+## 1. Overview
 
-Fourier Transform Infrared (FTIR) spectroscopy is an analytical technique used to investigate the vibrational characteristics of molecules and obtain information about their chemical structures.
+This project applies Principal Component Analysis (PCA) to Fourier Transform Infrared (FTIR) spectral data from three pharmaceutical compounds: aspirin, ibuprofen and acetaminophen.
 
-However, FTIR datasets can contain thousands of spectral measurements, making it challenging to identify patterns and compare multiple samples using visual inspection alone.
+The analysis explores how spectral preprocessing affects dimensionality reduction, visual separation of pharmaceutical compounds and classification performance.
 
-This project applies Principal Component Analysis (PCA), an unsupervised dimensionality-reduction technique, to explore similarities and differences in the FTIR spectra of three pharmaceutical compounds:
+Python was used for spectral data processing, exploratory analysis, PCA and machine learning.
 
-* Aspirin
-* Ibuprofen
-* Acetaminophen (Paracetamol)
+## 2. Objectives
 
-The objective is to investigate whether multivariate analysis can reveal meaningful spectral patterns and distinguish between pharmaceutical samples based on their spectral responses.
+- Explore FTIR spectral patterns across three pharmaceutical compounds.
+- Investigate the effect of different preprocessing techniques on PCA.
+- Identify spectral regions contributing to variation in the dataset.
+- Evaluate classification performance using logistic regression.
+- Examine misclassified spectra to understand potential sources of overlap.
 
-Rather than treating PCA as a black-box classification method, this project also examines the contribution of individual wavenumbers to the principal components and considers the chemical significance of the observed patterns.
+## 3. Dataset
 
-## 2. Research Objectives
+The dataset contains 150 FTIR spectra:
 
-The project was designed around the following objectives:
+- Aspirin: 50 spectra
+- Ibuprofen: 50 spectra
+- Acetaminophen: 50 spectra
 
-1. Explore and understand the structure of a pharmaceutical FTIR dataset.
-2. Prepare spectral measurements for multivariate analysis.
-3. Apply PCA to reduce the dimensionality of the spectral dataset.
-4. Visualise the distribution and similarities of the pharmaceutical samples using PCA score plots.
-5. Examine principal component loadings to identify wavenumber regions contributing to spectral variation.
-6. Investigate the potential relationship between observed spectral patterns and the chemical characteristics of the compounds.
+Each spectrum contains 7,468 wavenumber measurements across approximately 400–4,000 cm⁻¹.
 
-## 3. Dataset Description
+Source: [Zenodo Pharmaceutical FTIR Dataset](https://zenodo.org/records/20517832)
 
-The dataset contains FTIR spectral measurements for three pharmaceutical compounds.
+The independence of individual spectra and the possibility of repeated measurements require confirmation from the dataset metadata.
 
-Dataset source: Zenodo – Pharmaceutical FTIR Dataset
+## 4. Methodology
 
-**DOI**: [10.5281/zenodo.20517832](https://doi.org/10.5281/zenodo.20517832)
+### 4.1 Data Preparation
 
-Dataset characteristics
+The spectral dataset was loaded using Pandas. The data were organised into a samples-by-features matrix, with compound names extracted from the dataset labels.
 
-Parameter	Description
-Number of samples	150 spectra
-Pharmaceutical compounds	3
-Aspirin samples	50
-Ibuprofen samples	50
-Acetaminophen samples	50
-Spectral variables	7,468
-Wavenumber range	Approximately 400–4,000 cm⁻¹
-Data format	CSV
+### 4.2 Wavenumber Selection
 
-Each pharmaceutical compound is represented by 50 spectral measurements, giving a total of 150 observations.
+The analysis retained wavenumbers from 600 cm⁻¹ upward, excluding the 2,250–2,450 cm⁻¹ region.
 
-The original dataset contains wavenumbers as rows and individual pharmaceutical spectra as columns. The data were reorganised so that each spectrum became an observation and each wavenumber became a feature for PCA.
+This reduced the number of spectral variables from 7,468 to 6,638.
 
-## 4. Computational Methodology
+### 4.3 Spectral Preprocessing
 
-The analysis was performed using Python, with emphasis on data preparation, dimensionality reduction, and visual interpretation.
+Four preprocessing approaches were investigated:
 
-### 4.1 Data Loading and Inspection
+1. Raw cropped spectra.
+2. Standard Normal Variate (SNV) transformation.
+3. Second-derivative transformation using the Savitzky–Golay filter.
+4. SNV followed by autoscaling.
 
-The dataset was imported using Pandas.
+### 4.4 Principal Component Analysis
 
-Initial inspection was conducted to understand:
+PCA was applied to explore dimensionality reduction and identify patterns of variation in the spectral dataset.
 
-* Dataset dimensions and structure.
-* Data types.
-* Missing values.
-* Descriptive statistics.
-* Spectral sample distribution.
+The first two principal components were visualised using score plots to compare compound separation under different preprocessing approaches.
 
-### 4.2 Data Preparation
+### 4.5 Classification
 
-The wavenumber column was separated from the spectral measurements.
+A machine-learning pipeline consisting of PCA with 10 components, StandardScaler and Logistic Regression was evaluated using stratified five-fold cross-validation.
 
-The spectral data were then transposed to obtain a matrix in which:
+PCA and StandardScaler were fitted within each training fold through the pipeline to reduce data leakage.
 
-* Rows represent individual pharmaceutical spectra.
-* Columns represent spectral measurements at different wavenumbers.
-
-The compound names were extracted from the column labels. Replicate suffixes were removed to associate each spectrum with its corresponding pharmaceutical compound.
-
-The resulting data matrix contained 150 observations and 7,468 spectral features.
-
-**Data Preprocessing**
-
-The FTIR dataset was inspected and prepared before applying Principal Component Analysis (PCA).
-
-* The wavenumber column was separated from the spectral intensity measurements.
-* The spectral data were transposed so that each spectrum represented an individual observation and each wavenumber represented a feature.
-* Compound labels were extracted from the dataset and replicate identifiers were removed to retain the three main pharmaceutical classes: Aspirin, Ibuprofen, and Acetaminophen.
-* Missing-value checks were performed to assess data completeness.
-* The spectral features were centred automatically by Scikit-learn’s PCA implementation. However, additional feature-wise standardisation to unit variance was not applied in this initial analysis.
-
-This preprocessing approach allowed the principal components to capture patterns of variation across the FTIR spectral measurements while retaining the original relative scale of the spectral variables.
-
-
-### 4.3 Principal Component Analysis
-
-Principal Component Analysis (PCA) was performed using the PCA module from the Scikit-learn library.
-
-PCA is an unsupervised dimensionality reduction technique that transforms the original spectral variables into a smaller set of orthogonal (uncorrelated) principal components. These components are arranged according to the amount of variance they explain in the dataset.
-
-The PCA model was applied to the prepared FTIR spectral data, and the first two principal components (PC1 and PC2) were retained for visual exploration.
-
-The analysis focused on:
-
-* Explained variance: determining the proportion of total spectral variance captured by each principal component.
-* PCA score distributions: examining how the pharmaceutical samples were distributed in the reduced-dimensional space.
-* Principal component loadings: identifying the contributions of individual wavenumbers to the principal components.
-* Spectral regions: investigating wavenumber regions associated with the observed patterns of variation.
-
-The first two principal components explained approximately 83.2% of the total variance, providing a two-dimensional representation of the dataset while retaining a substantial proportion of its spectral information.
-
-
-## 5. Results and Preliminary Findings
+## 5. Results and Discussion
 
 ### 5.1 Explained Variance
 
-The first two principal components captured a substantial proportion of the variation in the original FTIR spectral dataset.
+| Preprocessing | PC1 (%) | PC2 (%) |
+|---|---:|---:|
+| Raw full-range | 72.76 | 10.45 |
+| Raw cropped | 72.92 | 9.35 |
+| SNV | 45.65 | 26.59 |
+| Second derivative | 48.51 | 35.19 |
+| SNV + autoscaling | 30.97 | 22.55 |
 
-| Principal Component |	Explained Variance |
-|---|---|
-| PC1 |	72.76% |
-| PC2 |	10.45% |
-| Combined | Approximately 83.2% |
+The results show that preprocessing changed how spectral variation was distributed across the principal components.
 
-PC1 accounted for the largest proportion of the total variance, while PC2 captured an additional orthogonal direction of variation.
+### 5.2 PCA Score Plots
 
-Together, the first two components explained approximately 83.2% of the total variance, providing a two-dimensional representation of the original high-dimensional dataset while retaining a substantial amount of its spectral information.
+The raw cropped spectra showed considerable overlap between compounds.
 
-### 5.2 PCA Score Plot
+SNV and second-derivative preprocessing produced clearer visual separation between the compound groups. SNV followed by autoscaling also improved the distribution of spectral variation, although some overlap remained.
 
-The PCA score plot was used to investigate the distribution of the three pharmaceutical compounds in the reduced-dimensional space.
+### 5.3 Classification Performance
 
-The preliminary visualisation revealed:
+| Preprocessing | Mean accuracy | Standard deviation |
+|---|---:|---:|
+| Raw cropped | 98.0% | 1.6 percentage points |
+| SNV | 99.3% | 1.3 percentage points |
+| Second derivative | 99.3% | 1.3 percentage points |
 
-* Aspirin samples showed a tendency towards positive PC2 values.
-* Ibuprofen samples were more concentrated towards negative PC2 values.
-* Acetaminophen samples occupied a comparatively central region.
-* Some overlap was observed between the sample distributions.
+SNV-based classification produced 99.3% mean cross-validation accuracy.
 
-These observations suggest differences in the spectral variation patterns of the three pharmaceutical compounds. However, the overlap indicates that the first two principal components do not provide complete separation of all samples.
+The confusion matrix showed that one acetaminophen spectrum was classified as aspirin, while the remaining 149 spectra were correctly classified.
 
-Since PCA is an unsupervised exploratory technique, these distributions should not be interpreted as proof of successful pharmaceutical identification or classification.
+### 5.4 Investigation of the Misclassified Spectrum
 
-### 5.3 Principal Component Loadings
+The misclassified spectrum was labelled `Acetaminophen.8`.
 
-The principal component loadings were examined to investigate the contributions of individual wavenumbers to the variation represented by PC2.
+Its correlation with the mean spectra of the three compounds was:
 
-The preliminary loading analysis identified notable contributions around:
+- Acetaminophen: 0.483
+- Aspirin: 0.361
+- Ibuprofen: 0.355
 
-* 400–404 cm⁻¹
-* 1,707–1,712 cm⁻¹
+Although its highest correlation was with acetaminophen, the correlations were relatively modest. This suggests that the spectrum did not closely resemble any of the three class-average spectra.
 
-The region around 1,710 cm⁻¹ falls within the carbonyl stretching region commonly investigated in infrared spectroscopy, making it a potentially relevant region for further examination.
+### 5.5 PCA Loadings and Chemical Interpretation
 
-The contribution around 400 cm⁻¹ also warrants investigation, although it occurs close to the lower boundary of the available spectral range.
+The PCA loading plots were examined to identify spectral regions contributing to variation between the compounds.
 
-These observations represent preliminary interpretations of the loading profile rather than definitive functional-group assignments. Further chemical interpretation would require examination of the original FTIR spectra, comparison with relevant reference information, and additional validation.
+Regions around 1,710 cm⁻¹ and 2,850–2,960 cm⁻¹ were among the regions of interest, corresponding to carbonyl and aliphatic C–H stretching vibrations, respectively.
 
-## 6. Tools and Technologies
+These assignments are preliminary and require comparison with reference spectra and published spectral assignments.
 
-| Tool | Application |
-|---|---|
-| Python | Primary programming language for computational analysis |
-| Pandas | Loading, inspecting, and preparing FTIR spectra data |
-| NumPy | Numerical operations and array manipulation |
-| Matplotlib | Generating PCA score plots, loading plots, and spectral visualizations |
-| Seaborn | Statistical visualisation and graphical presentation |
-| Scikit-learn | Implementing Principal Component Analysis and calculating explained variance |
-| Jupyter Notebook | Interactive development, analysis and documentation of computational workflows |
-| Git and GitHub | Version control, project documentation, and code sharing | 
+The signs of PCA loadings are arbitrary, so positive and negative loading values should not be interpreted as fixed chemical directions.
 
-## 7. Repository Structure
-```
+### 5.6 Initial Full-Range Analysis
+
+The initial PCA analysis of the full spectral range showed considerable overlap between the compounds.
+
+The PC2 loading also showed strong variation near the lower wavenumber boundary. This region was not treated as a definitive chemical feature in the subsequent interpretation.
+
+## 6. Limitations
+
+- The analysis uses one dataset and has not been validated using an independent external dataset.
+- The independence of the 150 spectra and possible repeated measurements require confirmation.
+- Classification performance may be affected if spectra from the same physical sample appear in different cross-validation folds.
+- Chemical assignments from PCA loadings remain preliminary.
+
+## 7. Future Work
+
+- Confirm the dataset's sample and replicate structure.
+- Investigate group-aware cross-validation if repeated measurements are present.
+- Validate the classification model using an independent dataset.
+- Compare PCA with other dimensionality-reduction and classification techniques.
+- Investigate important spectral regions using reference FTIR data.
+
+## 8. Tools and Technologies
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- SciPy
+- Scikit-learn
+- Jupyter Notebook
+- FTIR spectroscopy
+- Principal Component Analysis
+- Logistic Regression
+
+## 9. Repository Structure
+
+```text
 Pharmaceutical_FTIR_PCA/
-│
 ├── data/
 │   └── analgesics.csv
-│
 ├── notebooks/
 │   └── pharmaceutical_ftir_pca.ipynb
-│
 ├── results/
-│   ├── PCA_Score_Plot.png
-│   ├── PC2_Loading_Plot.png
-│   └── Average_FTIR_Spectra.png
-│
-├── README.md
-
-```
-
-## 8. Visual Results
-
-The following figures present the main visual outputs generated during the FTIR spectral analysis and PCA.
-
-### 8.1 PCA Score Plot
-
-![PCA Score Plot](results/PCA_Score_Plot.png)
-
-### 8.2  PC2 Loading Plot
-
-![PC2 Loading Plot](results/PC2_Loading_Plot.png)
-
-### 8.3 Average FTIR Spectra
-
-![Average FTIR Spectra](results/Average_FTIR_Spectra.png)
-
-## 9. Scientific Considerations and Limitations
-
-This project represents an exploratory computational analysis of pharmaceutical FTIR spectra. Therefore, the findings should be interpreted within the scope and limitations of the methodology employed.
-
-The following limitations are acknowledged:
-
-* Unsupervised analysis: PCA identifies directions of maximum variance in the dataset but does not independently identify or authenticate pharmaceutical compounds.
-* Dimensionality reduction: The first two principal components explain approximately 83.2% of the total variance, meaning that some spectral information is not represented in the two-dimensional projection.
-* Sample overlap: The PCA score plot shows some overlap between pharmaceutical samples, indicating that the first two components do not achieve complete visual separation.
-* Feature scaling: Additional feature-wise standardisation to unit variance was not performed. Consequently, the analysis retained the original relative scale of the spectral variables after PCA centring.
-* Chemical interpretation: The observed loading contributions require further investigation before specific chemical assignments can be established.
-* Validation: No supervised classification, external validation, or pharmaceutical quality-control validation was performed.
-
-These limitations are important because the objective of this project is to investigate patterns of spectral variation using PCA, rather than to claim a validated method for pharmaceutical identification, authentication, or quality control.
-
-## 10. Future Work
-
-Further development of this project will focus on improving the analytical depth, investigating alternative data-processing approaches, and evaluating the robustness of the observed spectral patterns.
-
-Planned extensions include:
-
-1. Spectral preprocessing: Comparing PCA results obtained from the original spectra with results from appropriately preprocessed data.
-2. Feature scaling: Investigating the effects of different scaling approaches, including unit-variance scaling, on the PCA results.
-3. Additional principal components: Examining higher-order components to identify spectral variation not captured by the first two components.
-4. Chemical interpretation: Conducting more detailed investigations of influential wavenumber regions using relevant spectroscopic references.
-5. Unsupervised learning: Exploring hierarchical clustering and other chemometric techniques to investigate relationships among the pharmaceutical samples.
-6. Supervised classification: Evaluating suitable classification algorithms to determine whether the compounds can be distinguished more reliably.
-7. Model validation: Applying appropriate validation procedures and independent test data to assess the reliability and generalisability of any developed classification models.
-
-An important direction for future development is to investigate how computational chemistry, chemometrics, and machine learning can complement conventional analytical techniques in pharmaceutical analysis.
-
-## 11. Reproducibility
-
-The analysis can be reproduced using the project files available in this repository.
-
-Step 1: Clone the repository
-
-git clone [Oghenerukevwe-star](https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git)
-
-Step 2: Navigate into the project directory
-
-cd Pharmaceutical-FTIR-PCA
-
-Step 3: Install the required libraries
-
-Install the Python libraries used in the analysis:
-
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-
-Step 4: Launch Jupyter Notebook
-
-jupyter notebook
-
-Navigate to the notebooks directory and open pharmaceutical_ftir_pca.ipynb.
-
-Ensure that the dataset is available in the data directory before running the notebook cells.
-When reproducing the analysis, open the notebook from the notebooks directory so the relative paths resolve correctly.
-
-## 12. Project Significance
-
-This project demonstrates how computational methods can complement experimental analytical techniques in the investigation of pharmaceutical materials.
-
-FTIR spectroscopy provides information about molecular vibrations and chemical bonding, while Principal Component Analysis (PCA) offers a computational approach for exploring complex spectral datasets, reducing dimensionality, and identifying patterns of variation that may not be readily apparent through conventional visual inspection.
-
-By integrating FTIR spectral analysis with Python-based scientific computing, this project provides practical experience in applying chemometric methods to chemical data.
-
-It also establishes a foundation for further work involving computational chemistry, machine learning, and data-driven approaches to pharmaceutical analysis. These approaches could contribute to the development of more efficient analytical workflows and support further investigations into pharmaceutical identification and quality assessment.
-⸻
-
-Author
-
-Oghenerukevwe Success Asore
-
-B.Sc. Science Laboratory Technology (Chemistry)
-
-Research Interests:
-
-* Computational Chemistry
-* Chemometrics and Multivariate Data Analysis
-* Analytical and Pharmaceutical Chemistry
-* Spectroscopic Data Analysis
-* Machine Learning Applications in Chemistry
-
-⸻
-
-This project was developed as part of an ongoing effort to build practical skills in computational chemistry, scientific programming, and data-driven analysis of chemical datasets.
-
-**GitHub:** [https://github.com/Oghenerukevwe-star](https://github.com/Oghenerukevwe-star)
+└── README.md
