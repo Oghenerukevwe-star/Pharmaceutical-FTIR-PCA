@@ -163,3 +163,20 @@ Pharmaceutical_FTIR_PCA/
 │   └── pharmaceutical_ftir_pca.ipynb
 ├── results/
 └── README.md
+```
+## 10. Reproducibility 
+
+Clone the repository:
+git clone https://github.com/Oghenerukevwe-star/Pharmaceutical-FTIR-PCA.git
+
+Install the required libraries:
+pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyter
+
+Open the notebook from the project directory:
+cd Pharmaceutical-FTIR-PCA> py -m notebook
+
+## 11. Author
+
+**Oghenerukevwe Success Asore**
+GitHub: Oghenerukevwe-Star
+
